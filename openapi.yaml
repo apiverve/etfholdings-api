@@ -1,0 +1,240 @@
+openapi: 3.0.4
+info:
+  title: ETF Holdings
+  description: >-
+    ETF Holdings returns the portfolio an exchange-traded fund reported to the
+    SEC on Form N-PORT: net assets, every position with its value, weight,
+    CUSIP, ISIN, quantity and asset type, plus asset and country allocation and
+    top-10 concentration. Look up by ETF ticker, SEC series id or CIK; unit
+    investment trust ETFs such as SPY are covered.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/etfholdings:
+    get:
+      summary: ETF Holdings
+      description: Get an ETF's latest reported holdings by ticker, series id or CIK.
+      operationId: etfholdings
+      parameters:
+        - name: ticker
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            The ETF ticker, e.g. VOO, QQQ, SPY or ARKK. Any share class ticker
+            of a fund works.
+          example: VOO
+        - name: seriesId
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            The SEC series id of the fund, S followed by 9 digits. Use it for
+            funds without a ticker.
+          example: S000002839
+        - name: cik
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            The SEC CIK of a single-fund registrant, such as a unit investment
+            trust ETF (884394 for SPY). A trust with several funds answers with
+            its series ids.
+          example: '884394'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: >-
+            Holdings to return, largest first, 1-1000. Paid plans default to
+            100; the Free plan returns the 10 largest.
+          example: 25
+        - name: assetType
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Only holdings of one N-PORT asset category: EC (common equity), EP
+            (preferred), DBT (debt), STIV (short-term vehicles), RA (repos), LON
+            (loans), ABS-MBS, DE, DIR, DFE and others.
+          example: EC
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  ticker: SPY
+                  fundName: State Street(R) SPDR(R) S&P 500(R) ETF Trust
+                  registrantName: State Street(R) SPDR(R) S&P 500(R) ETF Trust
+                  cik: 884394
+                  seriesId: null
+                  lei: 549300NZAMSJ8FXPQQ63
+                  shareClassTickers:
+                    - SPY
+                  reportDate: '2026-09-30'
+                  fiscalYearEnd: '2026-09-30'
+                  filingDate: '2026-11-25'
+                  formType: NPORT-P
+                  totalNetAssets: 809216143062.12
+                  totalAssets: 811386374798.52
+                  totalLiabilities: 2170231736.4
+                  holdingsCount: 504
+                  holdingsReturned: 5
+                  topTenConcentration: 39.0476
+                  assetAllocation:
+                    - assetType: Equity (common)
+                      assetTypeCode: EC
+                      percentOfNetAssets: 99.9702
+                    - assetType: Derivative (equity)
+                      assetTypeCode: DE
+                      percentOfNetAssets: 0
+                  countryAllocation:
+                    - country: US
+                      percentOfNetAssets: 97.1959
+                    - country: IE
+                      percentOfNetAssets: 1.9309
+                    - country: CH
+                      percentOfNetAssets: 0.2706
+                    - country: BM
+                      percentOfNetAssets: 0.1452
+                    - country: NL
+                      percentOfNetAssets: 0.1135
+                    - country: CW
+                      percentOfNetAssets: 0.1095
+                    - country: LR
+                      percentOfNetAssets: 0.1001
+                    - country: SG
+                      percentOfNetAssets: 0.0615
+                    - country: JE
+                      percentOfNetAssets: 0.0431
+                  holdings:
+                    - name: NVIDIA Corp
+                      title: NVIDIA Corp
+                      ticker: null
+                      cusip: 67066G104
+                      isin: US67066G1040
+                      lei: 549300S4KLFTLO7GSQ80
+                      assetType: Equity (common)
+                      assetTypeCode: EC
+                      value: 67812984164.3
+                      percentOfNetAssets: 8.3801
+                      quantity: 296930485
+                      quantityUnit: shares
+                      currency: USD
+                      country: US
+                      position: Long
+                      maturityDate: null
+                      couponRate: null
+                    - name: Apple Inc
+                      title: Apple Inc
+                      ticker: null
+                      cusip: '037833100'
+                      isin: US0378331005
+                      lei: HWUPKR0MPOU8FGXBT394
+                      assetType: Equity (common)
+                      assetTypeCode: EC
+                      value: 59633225360
+                      percentOfNetAssets: 7.3693
+                      quantity: 179068000
+                      quantityUnit: shares
+                      currency: USD
+                      country: US
+                      position: Long
+                      maturityDate: null
+                      couponRate: null
+                    - name: Microsoft Corp
+                      title: Microsoft Corp
+                      ticker: null
+                      cusip: '594918104'
+                      isin: US5949181045
+                      lei: INR2EJN1ERAN0W5ZP974
+                      assetType: Equity (common)
+                      assetTypeCode: EC
+                      value: 46730013311.6
+                      percentOfNetAssets: 5.7747
+                      quantity: 91109404
+                      quantityUnit: shares
+                      currency: USD
+                      country: US
+                      position: Long
+                      maturityDate: null
+                      couponRate: null
+                    - name: Amazon.com Inc
+                      title: Amazon.com Inc
+                      ticker: null
+                      cusip: '023135106'
+                      isin: US0231351067
+                      lei: ZXTILKJKG63JELOEG630
+                      assetType: Equity (common)
+                      assetTypeCode: EC
+                      value: 30007171052.1
+                      percentOfNetAssets: 3.7082
+                      quantity: 120438174
+                      quantityUnit: shares
+                      currency: USD
+                      country: US
+                      position: Long
+                      maturityDate: null
+                      couponRate: null
+                    - name: Alphabet Inc
+                      title: Alphabet Inc
+                      ticker: null
+                      cusip: 02079K305
+                      isin: US02079K3059
+                      lei: 5493006MHB84DD0ZWV18
+                      assetType: Equity (common)
+                      assetTypeCode: EC
+                      value: 24772684061.84
+                      percentOfNetAssets: 3.0613
+                      quantity: 71996873
+                      quantityUnit: shares
+                      currency: USD
+                      country: US
+                      position: Long
+                      maturityDate: null
+                      couponRate: null
+                  filingUrl: https://www.sec.gov/Archives/edgar/data/884394/000141036826123764/
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
